@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e34">
+  <title>Cupshift · Pay-it-forward coffee</title>
+  <link rel="icon" href="./cup.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <span class="logo"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="18" fill="currentColor"/>
+        <path d="M8 15h17v3c0 6-3 9-8 9s-9-3-9-9zm17 2c6-2 6 5-1 5M9 29h16M17 13c-10-5-1-10 0-5 2-5 10 0 0 5Z" stroke="#ffdda0" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>Cupshift</span>
+      <span class="mode" id="mode">Fiber testnet</span>
+      <a href="?sign" target="_blank" rel="noopener" id="open-sign" class="ghost">Guest sign <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap" id="counter" hidden>
+    <div class="heading">
+      <div>
+        <h1>Pay-it-forward coffee</h1>
+        <p>Count each sponsored cup once. Hand it over without asking for a name.</p>
+      </div>
+      <button id="reset" class="link">↺ &nbsp; Restart demo</button>
+    </div>
+    <div class="desk">
+      <section class="board" aria-label="Cup balance">
+        <h2 class="eyebrow"><span class="dot"></span> On the house</h2>
+        <img src="./cup.svg" class="cup" alt="">
+        <div class="quantity" aria-live="polite">
+          <strong id="count">0</strong>
+          <div id="noun">cups waiting</div>
+        </div>
+        <button type="button" class="serve" id="serve" disabled>Hand over one cup <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="receipt" aria-labelledby="ticket-title">
+        <div class="receipt-head">
+          <h2 id="ticket-title">Sponsor ticket</h2>
+          <span class="eyebrow">Fiber · Fibt</span>
+        </div>
+        <div class="item"><span>1 × House coffee</span><b>1.00 tCKB</b></div>
+        <label id="input-area" hidden>Testnet invoice for “Cupshift coffee”
+          <textarea rows="2" id="address" placeholder="fibt1000000001…" spellcheck="false" maxlength="6000"></textarea>
+        </label>
+        <div class="state">
+          <div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong id="state"></strong>
+          <p id="explain"></p>
+        </div>
+        <button class="primary" id="verify" disabled>Read sample invoice</button>
+        <div class="proof-row"><span id="source">Demo only</span><button class="link" id="proof">Invoice details</button></div>
+      </section>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="activity" aria-labelledby="ledger-title">
+      <div class="history-head"><h2 id="ledger-title">Cup ledger</h2>
+        <span id="tally"></span>
+        <button class="link" id="download" disabled>Export CSV ↓</button>
+      </div>
+      <p id="empty">Your first settled ticket will appear here.</p>
+      <ol id="history"></ol>
+    </section>
+    <footer><span id="scope"></span> <button class="link" id="about">How it works</button></footer>
+  </main>
+  <main id="sign" hidden>
+    <img src="./cup.svg" alt="">
+    <h1 id="sign-count" aria-live="polite">Checking the board…</h1>
+    <p id="sign-note"></p>
+  </main>
+  <dialog id="popup" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <button class="close" value="cancel" aria-label="Close">×</button>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+      <div class="actions">
+        <button class="link" value="cancel" id="cancel">Cancel</button>
+        <button class="primary" id="confirm" value="confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
